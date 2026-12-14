@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_24/screens/common/shared_record_widgets.dart';
+import 'package:flutter_24/screens/student/student_repository.dart';
 
 class StudentDetailScreen extends StatelessWidget {
   const StudentDetailScreen({
@@ -20,5 +21,8 @@ class StudentDetailScreen extends StatelessWidget {
       FieldDefinition('class'),
       FieldDefinition('rollNumber'),
     ],
+      onUpdate: (data, id) async {
+      return await StudentRepository().updateStudent(data: data, id: id);
+    },
   );
 }

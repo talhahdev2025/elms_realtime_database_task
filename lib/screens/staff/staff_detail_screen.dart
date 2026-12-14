@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_24/screens/common/shared_record_widgets.dart';
+import 'package:flutter_24/screens/staff/staff_repository.dart';
 
 class StaffDetailScreen extends StatelessWidget {
   const StaffDetailScreen({
@@ -20,5 +21,8 @@ class StaffDetailScreen extends StatelessWidget {
       FieldDefinition('role'),
       FieldDefinition('department'),
     ],
+    onUpdate: (data, id) async {
+      return await StaffRepository().updateStaff(data: data, id: id);
+    },
   );
 }

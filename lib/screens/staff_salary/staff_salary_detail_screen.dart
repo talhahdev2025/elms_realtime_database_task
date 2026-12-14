@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_24/screens/common/shared_record_widgets.dart';
+import 'package:flutter_24/screens/staff_salary/staff_salary_repository.dart';
 
 class StaffSalaryDetailScreen extends StatelessWidget {
   const StaffSalaryDetailScreen({
@@ -20,5 +21,8 @@ class StaffSalaryDetailScreen extends StatelessWidget {
       FieldDefinition('amount', type: TextInputType.number),
       FieldDefinition('status', options: ['paid', 'pending']),
     ],
+    onUpdate: (data, id) async {
+      return await StaffSalaryRepository().updateStaff(data: data, id: id);
+    },
   );
 }

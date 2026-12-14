@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_24/screens/common/shared_record_widgets.dart';
+import 'package:flutter_24/screens/faq/faq_repository.dart';
 
 class FaqDetailScreen extends StatelessWidget {
   const FaqDetailScreen({
@@ -18,5 +19,8 @@ class FaqDetailScreen extends StatelessWidget {
       FieldDefinition('question', lines: 2),
       FieldDefinition('answer', lines: 5),
     ],
+    onUpdate: (data, id) async {
+      return await FaqRepository().updateFaq(data: data, id: id);
+    },
   );
 }

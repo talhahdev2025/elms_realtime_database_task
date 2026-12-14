@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_24/screens/common/remote_datasource.dart';
 import 'package:flutter_24/screens/student/student_model.dart';
 
@@ -20,5 +21,16 @@ class ComplaintRepository {
         'title': staff['title']?.toString() ?? '',
       };
     }).toList();
+  }
+
+  Future<void> updateComplaint({
+    required Map<String, String> complaint,
+    required String id,
+  }) async {
+    await _remoteDatasource.update(node: 'complaints', id: id, data: complaint);
+  }
+
+  Future<void> deleteComplaint({required String id}) async {
+    await _remoteDatasource.delete(node: 'complaints', id: id);
   }
 }

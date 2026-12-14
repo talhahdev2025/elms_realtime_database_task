@@ -25,6 +25,7 @@ class RecordList extends StatelessWidget {
     required this.primary,
     required this.secondary,
     required this.detailRoute,
+    required this.onDelete,
     this.status,
   });
 
@@ -34,6 +35,7 @@ class RecordList extends StatelessWidget {
   final String detailRoute;
   final String? status;
   final List<Map<String, String>> records;
+  final Function(String id) onDelete;
 
   void _open(BuildContext context, Map<String, String> record, bool isEditing) {
     Navigator.pushNamed(
@@ -43,7 +45,7 @@ class RecordList extends StatelessWidget {
     );
   }
 
-  void _confirmDelete(BuildContext context) {
+  void _confirmDelete(BuildContext context, Map<String, String> record) {
     showDialog<void>(
       context: context,
       builder: (dialogContext) => AlertDialog(
@@ -71,8 +73,9 @@ class RecordList extends StatelessWidget {
             child: const Text('Cancel'),
           ),
           FilledButton.icon(
-            onPressed: () {
+            onPressed: () async {
               // TODO: Implement Firebase Realtime Database deletion.
+              if (record['id'] != null) await onDelete(record['id']!);
               Navigator.pop(dialogContext);
             },
             style: FilledButton.styleFrom(backgroundColor: Colors.red.shade600),
@@ -101,95 +104,98 @@ class RecordList extends StatelessWidget {
       ],
     ),
     body: Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 850),
-        child: ListView.builder(
-          padding: const EdgeInsets.fromLTRB(20, 12, 20, 30),
-          itemCount: records.length + 1,
-          itemBuilder: (context, index) {
-            if (index == 0) {
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 18, top: 6),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'Manage $title',
-                      style: Theme.of(context).textTheme.headlineSmall
-                          ?.copyWith(fontWeight: FontWeight.w800),
+      child: (records.isEmpty)
+          ? Text('No Data Found!')
+          : ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 850),
+              child: ListView.builder(
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 30),
+                itemCount: records.length + 1,
+                itemBuilder: (context, index) {
+                  if (index == 0) {
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 18, top: 6),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Manage $title',
+                            style: Theme.of(context).textTheme.headlineSmall
+                                ?.copyWith(fontWeight: FontWeight.w800),
+                          ),
+                          const SizedBox(height: 4),
+                          const Text(
+                            'Select a record to view its complete information.',
+                            style: TextStyle(color: Color(0xFF747586)),
+                          ),
+                        ],
+                      ),
+                    );
+                  }
+                  final record = records[index - 1];
+                  return Card(
+                    elevation: 0,
+                    margin: const EdgeInsets.only(bottom: 14),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(18),
+                      side: const BorderSide(color: Color(0xFFE9E8EF)),
                     ),
-                    const SizedBox(height: 4),
-                    const Text(
-                      'Select a record to view its complete information.',
-                      style: TextStyle(color: Color(0xFF747586)),
-                    ),
-                  ],
-                ),
-              );
-            }
-            final record = records[index - 1];
-            return Card(
-              elevation: 0,
-              margin: const EdgeInsets.only(bottom: 14),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(18),
-                side: const BorderSide(color: Color(0xFFE9E8EF)),
-              ),
-              child: ListTile(
-                contentPadding: const EdgeInsets.fromLTRB(18, 12, 10, 12),
-                onTap: () => _open(context, record, true),
-                title: Text(
-                  record[primary] ?? '',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 16,
-                  ),
-                ),
-                subtitle: Padding(
-                  padding: const EdgeInsets.only(top: 5),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          record[secondary] ?? '',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                    child: ListTile(
+                      contentPadding: const EdgeInsets.fromLTRB(18, 12, 10, 12),
+                      onTap: () => _open(context, record, true),
+                      title: Text(
+                        record[primary] ?? '',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 16,
                         ),
                       ),
-                      if (status != null)
-                        StatusChip(label: record[status] ?? ''),
-                    ],
-                  ),
-                ),
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    IconButton.filledTonal(
-                      tooltip: 'Edit',
-                      onPressed: () => _open(context, record, true),
-                      icon: const Icon(Icons.edit_outlined),
-                    ),
-                    IconButton.filledTonal(
-                      tooltip: 'Delete',
-                      onPressed: () => _confirmDelete(context),
-                      style: IconButton.styleFrom(
-                        backgroundColor: const Color(0xFFFFECEC),
+                      subtitle: Padding(
+                        padding: const EdgeInsets.only(top: 5),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                record[secondary] ?? '',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            if (status != null)
+                              StatusChip(label: record[status] ?? ''),
+                          ],
+                        ),
                       ),
-                      icon: const Icon(
-                        Icons.delete_outline,
-                        color: Colors.red,
-                        size: 20,
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          IconButton.filledTonal(
+                            tooltip: 'Edit',
+                            onPressed: () => _open(context, record, true),
+                            icon: const Icon(Icons.edit_outlined),
+                          ),
+                          IconButton.filledTonal(
+                            tooltip: 'Delete',
+                            onPressed: () =>
+                                _confirmDelete(context, records[index - 1]),
+                            style: IconButton.styleFrom(
+                              backgroundColor: const Color(0xFFFFECEC),
+                            ),
+                            icon: const Icon(
+                              Icons.delete_outline,
+                              color: Colors.red,
+                              size: 20,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  ],
-                ),
+                  );
+                },
               ),
-            );
-          },
-        ),
-      ),
+            ),
     ),
   );
 }
@@ -229,12 +235,14 @@ class RecordForm extends StatefulWidget {
     required this.record,
     required this.isEditing,
     required this.fields,
+    required this.onUpdate,
   });
 
   final String module;
   final Map<String, String> record;
   final bool isEditing;
   final List<FieldDefinition> fields;
+  final Future<void> Function(Map<String, String> data, String id) onUpdate;
 
   @override
   State<RecordForm> createState() => _RecordFormState();
@@ -377,8 +385,12 @@ class _RecordFormState extends State<RecordForm> {
                 SizedBox(
                   height: 54,
                   child: FilledButton(
-                    onPressed: () {
-                      // TODO: Implement Firebase Realtime Database update.
+                    onPressed: () async {
+                      Map<String, String> data = {};
+                      for (final field in widget.fields) {
+                        data[field.name] = controllers[field.name]!.text;
+                      }
+                      await widget.onUpdate(data, widget.record['id']!);
                     },
                     child: const Text('Update Record'),
                   ),

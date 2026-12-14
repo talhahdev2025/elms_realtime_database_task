@@ -20,4 +20,14 @@ class StaffSalaryRepository {
       };
     }).toList();
   }
+  Future<void> updateStaff({
+    required Map<String, String> data,
+    required String id,
+  }) async {
+    await _remoteDatasource.update(node: 'staffSalaries', data: data, id: id);
+  }
+
+   Future<void> deleteStaffSalary({required String id}) async {
+    await _remoteDatasource.delete(node: 'staffSalaries', id: id);
+  }
 }

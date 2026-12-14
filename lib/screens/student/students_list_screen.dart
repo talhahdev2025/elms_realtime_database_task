@@ -1,6 +1,7 @@
 import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_24/navigation/routes.dart';
+import 'package:flutter_24/screens/common/no_found_widget.dart';
 import 'package:flutter_24/screens/common/shared_record_widgets.dart';
 import 'package:flutter_24/screens/student/student_model.dart';
 import 'package:flutter_24/screens/student/student_repository.dart';
@@ -13,12 +14,13 @@ class StudentsListScreen extends StatefulWidget {
 }
 
 class _StudentsListScreenState extends State<StudentsListScreen> {
-late Future<List<Map<String, String>>> studentFuture;
+  late Future<List<Map<String, String>>> studentFuture;
   @override
   void initState() {
-    studentFuture=StudentRepository().fetchStudent();
+    studentFuture = StudentRepository().fetchStudent();
     super.initState();
   }
+
   @override
   Widget build(BuildContext context) {
     return FutureBuilder<List<Map<String, String>>>(
@@ -28,11 +30,11 @@ late Future<List<Map<String, String>>> studentFuture;
           return const Center(child: CircularProgressIndicator());
         }
         if (snapshot.hasError) {
-          return Center(child: Text('Error: ${snapshot.error}'));
+          return NoFoundWidget(message: 'Error: ${snapshot.error}');
         }
         final students = snapshot.data ?? [];
         if (students.isEmpty) {
-          return const Center(child: Text('No students found'));
+          return const NoFoundWidget(message: 'No Student data found');
         }
         return RecordList(
           title: 'Students',
@@ -40,6 +42,9 @@ late Future<List<Map<String, String>>> studentFuture;
           primary: 'name',
           secondary: 'rollNumber',
           detailRoute: AppRoutes.studentDetails,
+          onDelete: (id) async {
+            return await StudentRepository().deleteStudent(id: id);
+          },
         );
       },
     );

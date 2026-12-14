@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_24/navigation/routes.dart';
+import 'package:flutter_24/screens/common/no_found_widget.dart';
 import 'package:flutter_24/screens/common/shared_record_widgets.dart';
 import 'package:flutter_24/screens/faq/faq_data.dart';
 import 'package:flutter_24/screens/faq/faq_repository.dart';
@@ -28,11 +29,11 @@ class _FaqsListScreenState extends State<FaqsListScreen> {
           return const Center(child: CircularProgressIndicator());
         }
         if (snapshot.hasError) {
-          return Center(child: Text('Error: ${snapshot.error}'));
+          return NoFoundWidget(message: 'Error: ${snapshot.error}');
         }
         final faqs = snapshot.data ?? [];
         if (faqs.isEmpty) {
-          return const Center(child: Text('No Faqs data found'));
+          return const NoFoundWidget(message: 'No FAQs data found');
         }
         // print(faqs);
 
@@ -42,6 +43,9 @@ class _FaqsListScreenState extends State<FaqsListScreen> {
           primary: 'question',
           secondary: 'answer',
           detailRoute: AppRoutes.faqDetails,
+          onDelete: (id) async {
+            return await FaqRepository().deleteFaq(id: id);
+          },
         );
       },
     );

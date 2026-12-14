@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_24/navigation/routes.dart';
+import 'package:flutter_24/screens/common/no_found_widget.dart';
 import 'package:flutter_24/screens/common/remote_datasource.dart';
 import 'package:flutter_24/screens/common/shared_record_widgets.dart';
 import 'package:flutter_24/screens/staff/staff_data.dart';
@@ -22,18 +23,18 @@ class _StaffListScreenState extends State<StaffListScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<List<Map<String,String>>>(
+    return FutureBuilder<List<Map<String, String>>>(
       future: staffFuture,
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
           return const Center(child: CircularProgressIndicator());
         }
         if (snapshot.hasError) {
-          return Center(child: Text('Error: ${snapshot.error}'));
+          return NoFoundWidget(message: 'Error: ${snapshot.error}');
         }
         final staffs = snapshot.data ?? [];
         if (staffs.isEmpty) {
-          return const Center(child: Text('No staff data found'));
+          return const NoFoundWidget(message: 'No staff data found');
         }
         // print(staffs);
         return RecordList(
@@ -42,6 +43,9 @@ class _StaffListScreenState extends State<StaffListScreen> {
           primary: 'name',
           secondary: 'role',
           detailRoute: AppRoutes.staffDetails,
+          onDelete: (id) async {
+            return await StaffRepository().deleteStaff(id: id);
+          },
         );
       },
     );

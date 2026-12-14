@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_24/screens/common/shared_record_widgets.dart';
+import 'package:flutter_24/screens/complaint/complaint_repository.dart';
 
 class ComplaintDetailScreen extends StatelessWidget {
   const ComplaintDetailScreen({
@@ -18,8 +19,14 @@ class ComplaintDetailScreen extends StatelessWidget {
       FieldDefinition('studentId'),
       FieldDefinition('title'),
       FieldDefinition('description', lines: 4),
-      FieldDefinition('status', options: ['pending','resolved']),
+      FieldDefinition('status', options: ['pending', 'resolved']),
       FieldDefinition('date', isDate: true),
     ],
+    onUpdate: (data, id) async {
+      return await ComplaintRepository().updateComplaint(
+        complaint: data,
+        id: id,
+      );
+    },
   );
 }

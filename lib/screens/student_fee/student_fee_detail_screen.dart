@@ -13,17 +13,22 @@ class StudentFeeDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    
     return RecordForm(
-          module: 'Student Fee',
-          record: record,
-          isEditing: isEditing,
-          fields: const [
-            FieldDefinition('studentId'),
-            FieldDefinition('month'),
-            FieldDefinition('amount', type: TextInputType.number),
-            FieldDefinition('status', options: ['paid', 'pending']),
-          ],
+      module: 'Student Fee',
+      record: record,
+      isEditing: isEditing,
+      fields: const [
+        FieldDefinition('studentId'),
+        FieldDefinition('month'),
+        FieldDefinition('amount', type: TextInputType.number),
+        FieldDefinition('status', options: ['paid', 'pending']),
+      ],
+      onUpdate: (data, id) async {
+        return await StudentFeeRepository().updateStudentFee(
+          data: data,
+          id: id,
         );
-      }
+      },
+    );
+  }
 }

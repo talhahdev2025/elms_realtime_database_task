@@ -20,4 +20,17 @@ class StudentFeeRepository {
       };
     }).toList();
   }
+
+
+  Future<void> updateStudentFee({
+    required Map<String, String> data,
+    required String id,
+  }) async {
+    await _remoteDatasource.update(node: 'studentFees', data: data, id: id);
+  }
+
+
+   Future<void> deleteStudentFee({required String id}) async {
+    await _remoteDatasource.delete(node: 'studentFees', id: id);
+  }
 }

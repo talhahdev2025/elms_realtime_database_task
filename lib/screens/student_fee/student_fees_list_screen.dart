@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_24/navigation/routes.dart';
+import 'package:flutter_24/screens/common/no_found_widget.dart';
 import 'package:flutter_24/screens/common/shared_record_widgets.dart';
 import 'package:flutter_24/screens/student_fee/student_fee_repository.dart';
 
@@ -27,19 +28,22 @@ class _StudentFeesListScreenState extends State<StudentFeesListScreen> {
         return const Center(child: CircularProgressIndicator());
       }
       if (snapshot.hasError) {
-        return Center(child: Text('Error: ${snapshot.error}'));
+        return NoFoundWidget(message: 'Error: ${snapshot.error}');
       }
       final studentFeeData = snapshot.data ?? [];
       if (studentFeeData.isEmpty) {
-        return const Center(child: Text('No Students Fee Data found'));
+        return const NoFoundWidget(message: 'No Student Fee data found');
       }
       return RecordList(
         title: 'Student Fees',
-        records:studentFeeData ,
+        records: studentFeeData,
         primary: 'studentId',
         secondary: 'month',
         status: 'status',
         detailRoute: AppRoutes.studentFeeDetails,
+        onDelete: (id) async {
+          return await StudentFeeRepository().deleteStudentFee(id: id);
+        },
       );
     },
   );

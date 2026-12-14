@@ -18,5 +18,17 @@ class RemoteDatasource {
     return data;
   }
 
+  Future<void> update({
+    required String node,
+    required Map<String, dynamic> data,
+    required String id,
+  }) async {
+    final ref = _db.ref(node);
+    await ref.child(id).update(data);
+  }
 
+  Future<void> delete({required String node, required String id}) async {
+    final ref = _db.ref(node);
+    await ref.child(id).remove();
+  }
 }

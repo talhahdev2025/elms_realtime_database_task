@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_24/navigation/routes.dart';
 import 'package:flutter_24/screens/common/shared_record_widgets.dart';
+import 'package:flutter_24/screens/common/no_found_widget.dart';
 import 'package:flutter_24/screens/complaint/complaint_data.dart';
 import 'package:flutter_24/screens/complaint/complaint_repository.dart';
 
@@ -29,13 +30,13 @@ class _ComplaintsListScreenState extends State<ComplaintsListScreen> {
           return const Center(child: CircularProgressIndicator());
         }
         if (snapshot.hasError) {
-          return Center(child: Text('Error: ${snapshot.error}'));
+          return NoFoundWidget(message: 'Error: ${snapshot.error}');
         }
         final complaintsData = snapshot.data ?? [];
         if (complaintsData.isEmpty) {
-          return const Center(child: Text('No Complaints data found'));
+          return const NoFoundWidget(message: 'No Complaints data found');
         }
-        print(complaintsData);
+        // print(complaintsData);
 
         return RecordList(
           title: 'Complaints',
@@ -44,6 +45,9 @@ class _ComplaintsListScreenState extends State<ComplaintsListScreen> {
           secondary: 'studentId',
           status: 'status',
           detailRoute: AppRoutes.complaintDetails,
+          onDelete: (id) async {
+            return await ComplaintRepository().deleteComplaint(id: id);
+          },
         );
       },
     );

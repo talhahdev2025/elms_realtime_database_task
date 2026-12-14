@@ -7,7 +7,7 @@ class StaffRepository {
 
   final RemoteDatasource _remoteDatasource;
 
-  Future<List<Map<String,String>>> fetchStaff() async {
+  Future<List<Map<String, String>>> fetchStaff() async {
     final data = await _remoteDatasource.fetch(node: 'staff');
     return data.entries.map((e) {
       final staff = Map<String, dynamic>.from(e.value as Map);
@@ -19,5 +19,16 @@ class StaffRepository {
         'department': staff['department']?.toString() ?? '',
       };
     }).toList();
+  }
+
+  Future<void> updateStaff({
+    required Map<String, String> data,
+    required String id,
+  }) async {
+    await _remoteDatasource.update(node: 'staff', data: data, id: id);
+  }
+
+   Future<void> deleteStaff({required String id}) async {
+    await _remoteDatasource.delete(node: 'staff', id: id);
   }
 }
