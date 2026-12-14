@@ -15,10 +15,10 @@ class StaffDetailScreen extends StatelessWidget {
     record: record,
     isEditing: isEditing,
     fields: const [
-      FieldDefinition('Name'),
-      FieldDefinition('Email', type: TextInputType.emailAddress),
-      FieldDefinition('Role'),
-      FieldDefinition('Department'),
+      FieldDefinition('name'),
+      FieldDefinition('email', type: TextInputType.emailAddress),
+      FieldDefinition('role'),
+      FieldDefinition('department'),
     ],
   );
 }

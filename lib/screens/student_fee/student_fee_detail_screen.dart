@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_24/screens/common/shared_record_widgets.dart';
+import 'package:flutter_24/screens/student_fee/student_fee_repository.dart';
 
 class StudentFeeDetailScreen extends StatelessWidget {
   const StudentFeeDetailScreen({
@@ -9,16 +10,20 @@ class StudentFeeDetailScreen extends StatelessWidget {
   });
   final Map<String, String> record;
   final bool isEditing;
+
   @override
-  Widget build(BuildContext context) => RecordForm(
-    module: 'Student Fee',
-    record: record,
-    isEditing: isEditing,
-    fields: const [
-      FieldDefinition('Student ID'),
-      FieldDefinition('Month'),
-      FieldDefinition('Amount', type: TextInputType.number),
-      FieldDefinition('Status', options: ['Paid', 'Pending']),
-    ],
-  );
+  Widget build(BuildContext context) {
+    
+    return RecordForm(
+          module: 'Student Fee',
+          record: record,
+          isEditing: isEditing,
+          fields: const [
+            FieldDefinition('studentId'),
+            FieldDefinition('month'),
+            FieldDefinition('amount', type: TextInputType.number),
+            FieldDefinition('status', options: ['paid', 'pending']),
+          ],
+        );
+      }
 }

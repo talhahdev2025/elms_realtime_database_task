@@ -15,8 +15,8 @@ class FaqDetailScreen extends StatelessWidget {
     record: record,
     isEditing: isEditing,
     fields: const [
-      FieldDefinition('Question', lines: 2),
-      FieldDefinition('Answer', lines: 5),
+      FieldDefinition('question', lines: 2),
+      FieldDefinition('answer', lines: 5),
     ],
   );
 }

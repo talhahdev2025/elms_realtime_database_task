@@ -1,16 +1,47 @@
+import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_24/navigation/routes.dart';
 import 'package:flutter_24/screens/common/shared_record_widgets.dart';
-import 'package:flutter_24/screens/student/student_data.dart';
+import 'package:flutter_24/screens/student/student_model.dart';
+import 'package:flutter_24/screens/student/student_repository.dart';
 
-class StudentsListScreen extends StatelessWidget {
+class StudentsListScreen extends StatefulWidget {
   const StudentsListScreen({super.key});
+
   @override
-  Widget build(BuildContext context) => const RecordList(
-    title: 'Students',
-    records: students,
-    primary: 'Name',
-    secondary: 'Roll Number',
-    detailRoute: AppRoutes.studentDetails,
-  );
+  State<StudentsListScreen> createState() => _StudentsListScreenState();
+}
+
+class _StudentsListScreenState extends State<StudentsListScreen> {
+late Future<List<Map<String, String>>> studentFuture;
+  @override
+  void initState() {
+    studentFuture=StudentRepository().fetchStudent();
+    super.initState();
+  }
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<List<Map<String, String>>>(
+      future: studentFuture,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        if (snapshot.hasError) {
+          return Center(child: Text('Error: ${snapshot.error}'));
+        }
+        final students = snapshot.data ?? [];
+        if (students.isEmpty) {
+          return const Center(child: Text('No students found'));
+        }
+        return RecordList(
+          title: 'Students',
+          records: students,
+          primary: 'name',
+          secondary: 'rollNumber',
+          detailRoute: AppRoutes.studentDetails,
+        );
+      },
+    );
+  }
 }

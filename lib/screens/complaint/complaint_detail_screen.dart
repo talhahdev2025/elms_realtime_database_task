@@ -15,11 +15,11 @@ class ComplaintDetailScreen extends StatelessWidget {
     record: record,
     isEditing: isEditing,
     fields: const [
-      FieldDefinition('Student ID'),
-      FieldDefinition('Title'),
-      FieldDefinition('Description', lines: 4),
-      FieldDefinition('Status', options: ['Open', 'In Progress', 'Resolved']),
-      FieldDefinition('Date', isDate: true),
+      FieldDefinition('studentId'),
+      FieldDefinition('title'),
+      FieldDefinition('description', lines: 4),
+      FieldDefinition('status', options: ['pending','resolved']),
+      FieldDefinition('date', isDate: true),
     ],
   );
 }

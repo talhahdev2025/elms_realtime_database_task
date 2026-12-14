@@ -1,4 +1,5 @@
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_database/firebase_database.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_24/firebase_options.dart';
 import 'package:flutter_24/navigation/ongenerate_route.dart';
@@ -8,6 +9,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  FirebaseDatabase.instance.databaseURL="https://student-info-app-d208a-default-rtdb.firebaseio.com/";
+  print(FirebaseDatabase.instance.databaseURL);
   runApp(const MyApp());
 }
 
@@ -21,7 +24,9 @@ class MyApp extends StatelessWidget {
       builder: (context, child) {
         return MaterialApp(
           title: 'F24 Flutter App',
-          theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple)),
+          theme: ThemeData(
+            colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+          ),
           onGenerateRoute: onGenerateRoute,
           initialRoute: AppRoutes.home,
         );

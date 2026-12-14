@@ -1,16 +1,49 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_24/navigation/routes.dart';
+import 'package:flutter_24/screens/common/remote_datasource.dart';
 import 'package:flutter_24/screens/common/shared_record_widgets.dart';
 import 'package:flutter_24/screens/staff/staff_data.dart';
+import 'package:flutter_24/screens/staff/staff_repository.dart';
 
-class StaffListScreen extends StatelessWidget {
+class StaffListScreen extends StatefulWidget {
   const StaffListScreen({super.key});
+
   @override
-  Widget build(BuildContext context) => const RecordList(
-    title: 'Staff',
-    records: staff,
-    primary: 'Name',
-    secondary: 'Role',
-    detailRoute: AppRoutes.staffDetails,
-  );
+  State<StaffListScreen> createState() => _StaffListScreenState();
+}
+
+class _StaffListScreenState extends State<StaffListScreen> {
+  late Future<List<Map<String, String>>> staffFuture;
+  @override
+  void initState() {
+    staffFuture = StaffRepository().fetchStaff();
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<List<Map<String,String>>>(
+      future: staffFuture,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        if (snapshot.hasError) {
+          return Center(child: Text('Error: ${snapshot.error}'));
+        }
+        final staffs = snapshot.data ?? [];
+        if (staffs.isEmpty) {
+          return const Center(child: Text('No staff data found'));
+        }
+        // print(staffs);
+        return RecordList(
+          title: 'Staff',
+          records: staffs,
+          primary: 'name',
+          secondary: 'role',
+          detailRoute: AppRoutes.staffDetails,
+        );
+      },
+    );
+  }
 }

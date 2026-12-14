@@ -137,7 +137,7 @@ class RecordList extends StatelessWidget {
               ),
               child: ListTile(
                 contentPadding: const EdgeInsets.fromLTRB(18, 12, 10, 12),
-                onTap: () => _open(context, record, false),
+                onTap: () => _open(context, record, true),
                 title: Text(
                   record[primary] ?? '',
                   maxLines: 1,
@@ -359,7 +359,7 @@ class _RecordFormState extends State<RecordForm> {
                           ),
                           items: field.options!
                               .map(
-                                (value) => DropdownMenuItem(
+                                (value) => DropdownMenuItem<String>(
                                   value: value,
                                   child: Text(value),
                                 ),
